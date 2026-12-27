@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 430" font-family="Inter,Segoe UI,Arial,sans-serif">
+  <defs>
+    <marker id="pa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L10,5 L0,9 z" fill="#b45309"/>
+    </marker>
+    <marker id="pg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L10,5 L0,9 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="430" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="560" y="34" text-anchor="middle" font-size="19" font-weight="700" fill="#0f172a">AVR-LAB16 HEXACORE — Power Distribution &amp; Protection Architecture</text>
+  <text x="560" y="54" text-anchor="middle" font-size="12" fill="#475569">Dual-input, single-active-source design • Manual break-before-make SPDT (SW2) prevents USB ↔ DC barrel backfeed</text>
+
+  <!-- DC Input Path -->
+  <rect x="35" y="95" width="160" height="72" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="115" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">J1: DC Barrel Jack</text>
+  <text x="115" y="139" text-anchor="middle" font-size="11" fill="#451a03">7–12 V DC (center +)</text>
+  <text x="115" y="155" text-anchor="middle" font-size="10" fill="#78350f">CUI PJ-102A (2.1×5.5 mm)</text>
+
+  <rect x="230" y="95" width="150" height="72" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="305" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="#9a3412">D2: 1N5819</text>
+  <text x="305" y="139" text-anchor="middle" font-size="11" fill="#431407">Schottky Reverse</text>
+  <text x="305" y="155" text-anchor="middle" font-size="10" fill="#7c2d12">Polarity Protection</text>
+
+  <rect x="415" y="88" width="185" height="86" rx="8" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+  <text x="507" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#7c2d12">U2: L7805CV (TO-220)</text>
+  <text x="507" y="131" text-anchor="middle" font-size="11" fill="#431407">5 V Linear Regulator</text>
+  <text x="507" y="148" text-anchor="middle" font-size="10" fill="#7c2d12">IN: C7 (100µF) + C8 (100nF)</text>
+  <text x="507" y="163" text-anchor="middle" font-size="10" fill="#7c2d12">OUT: C9 (100µF) + C10 (100nF)</text>
+
+  <!-- USB-C Input Path -->
+  <rect x="35" y="235" width="160" height="80" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="115" y="260" text-anchor="middle" font-size="13" font-weight="700" fill="#1e40af">J2: USB Type-C</text>
+  <text x="115" y="279" text-anchor="middle" font-size="11" fill="#1e3a8a">5 V VBUS (16-pin)</text>
+  <text x="115" y="295" text-anchor="middle" font-size="10" fill="#1d4ed8">R2/R3: 5.1 kΩ CC1/CC2</text>
+  <text x="115" y="309" text-anchor="middle" font-size="9.5" fill="#1e3a8a">(UFP / Sink detection)</text>
+
+  <rect x="230" y="240" width="150" height="70" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="305" y="265" text-anchor="middle" font-size="13" font-weight="700" fill="#1e40af">F1: 500 mA PTC</text>
+  <text x="305" y="284" text-anchor="middle" font-size="11" fill="#1e3a8a">Resettable Polyfuse</text>
+  <text x="305" y="300" text-anchor="middle" font-size="10" fill="#1e40af">Bourns MF-NSMF050-2</text>
+
+  <!-- SW2 Selector -->
+  <rect x="640" y="148" width="135" height="114" rx="8" fill="#0f172a" stroke="#d97706" stroke-width="2.5"/>
+  <text x="707" y="176" text-anchor="middle" font-size="13.5" font-weight="700" fill="#fbbf24">SW2</text>
+  <text x="707" y="195" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffffff">PWR_SEL (SPDT)</text>
+  <text x="707" y="216" text-anchor="middle" font-size="10" fill="#cbd5e1">Pin 3: REG_5V</text>
+  <text x="707" y="232" text-anchor="middle" font-size="10" fill="#cbd5e1">Pin 2: +5V (common)</text>
+  <text x="707" y="248" text-anchor="middle" font-size="10" fill="#cbd5e1">Pin 1: USB_5V</text>
+
+  <!-- +5V Digital Bus & Loads -->
+  <rect x="825" y="88" width="260" height="112" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="955" y="112" text-anchor="middle" font-size="13.5" font-weight="700" fill="#166534">+5V Digital Rail (TP1)</text>
+  <text x="840" y="133" font-size="10.8" fill="#14532d">• U1 ATmega16A VCC (C3 100nF)</text>
+  <text x="840" y="150" font-size="10.8" fill="#14532d">• U3 CH340C VCC (C11 100nF), U4 (C14)</text>
+  <text x="840" y="167" font-size="10.8" fill="#14532d">• D3 PWR GRN (R4 1k), J9 LCD &amp; BL (R21)</text>
+  <text x="840" y="184" font-size="10.8" fill="#14532d">• LS1 Buzzer, J3–J8, J10–J13 headers</text>
+
+  <!-- AVCC Filtered Rail -->
+  <rect x="825" y="230" width="260" height="100" rx="8" fill="#ecfeff" stroke="#0891b2" stroke-width="2"/>
+  <text x="955" y="253" text-anchor="middle" font-size="13.5" font-weight="700" fill="#155e75">AVCC Filtered Rail (TP2)</text>
+  <text x="840" y="274" font-size="10.8" fill="#164e63">• Fed from +5V via L1 (10 µH axial)</text>
+  <text x="840" y="292" font-size="10.8" fill="#164e63">• Decoupled by C4 (100 nF) to GND</text>
+  <text x="840" y="310" font-size="10.8" fill="#164e63">• Powers U1.30, RV1 (10k), U5 (LM35DZ)</text>
+
+  <!-- Ground & AREF strip -->
+  <rect x="35" y="355" width="1050" height="46" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+  <text x="560" y="376" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Common Ground Plane (TP4): Dual Solid F.Cu + B.Cu GND Copper Pours + 22 Stitching Vias</text>
+  <text x="560" y="393" text-anchor="middle" font-size="10.5" fill="#334155">AREF (TP3): decoupled to GND by C5 (100 nF) • Thermal note: L7805CV dissipates (Vin−5V)×Iload → prefer 7–9 V DC or clip-on heatsink above 200 mA</text>
+
+  <!-- Arrows -->
+  <line x1="195" y1="131" x2="230" y2="131" stroke="#b45309" stroke-width="2.4" marker-end="url(#pa)"/>
+  <line x1="380" y1="131" x2="415" y2="131" stroke="#b45309" stroke-width="2.4" marker-end="url(#pa)"/>
+  <polyline points="600,131 620,131 620,180 640,180" fill="none" stroke="#b45309" stroke-width="2.4" marker-end="url(#pa)"/>
+  <text x="615" y="122" font-size="9.5" font-weight="600" fill="#b45309">REG_5V</text>
+
+  <line x1="195" y1="275" x2="230" y2="275" stroke="#b45309" stroke-width="2.4" marker-end="url(#pa)"/>
+  <polyline points="380,275 620,275 620,230 640,230" fill="none" stroke="#b45309" stroke-width="2.4" marker-end="url(#pa)"/>
+  <text x="500" y="266" text-anchor="middle" font-size="10" font-weight="600" fill="#b45309">USB_5V (max ~500 mA PTC)</text>
+
+  <polyline points="775,205 802,205 802,144 825,144" fill="none" stroke="#0f766e" stroke-width="2.6" marker-end="url(#pg)"/>
+  <text x="802" y="135" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">+5V</text>
+  <polyline points="802,205 802,280 825,280" fill="none" stroke="#0f766e" stroke-width="2.2" marker-end="url(#pg)"/>
+  <text x="800" y="262" text-anchor="end" font-size="9.5" font-weight="600" fill="#0f766e">L1 10µH</text>
+</svg>

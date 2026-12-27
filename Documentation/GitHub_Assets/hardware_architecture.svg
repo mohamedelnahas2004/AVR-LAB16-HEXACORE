@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" font-family="Inter,Segoe UI,Arial,sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L10,5 L0,9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L10,5 L0,9 z" fill="#0f766e"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L10,5 L0,9 z" fill="#b45309"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="620" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="560" y="36" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">AVR-LAB16 HEXACORE — Hardware Architecture Block Diagram (Rev 1.0)</text>
+  <text x="560" y="56" text-anchor="middle" font-size="12" fill="#475569">Verified from KiCad schematic (95 entries, 97 nets) • 140 × 100 mm, 2-Layer FR-4 • Every peripheral isolated via jumper or DIP switch</text>
+
+  <!-- Central MCU -->
+  <rect x="405" y="195" width="310" height="230" rx="10" fill="#0f172a" stroke="#0f766e" stroke-width="3"/>
+  <text x="560" y="232" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">ATmega16A-PU (U1)</text>
+  <text x="560" y="253" text-anchor="middle" font-size="12" fill="#99f6e4">PDIP-40 Socketed • 16.000 MHz (Y1 + C1/C2)</text>
+  <line x1="430" y1="268" x2="690" y2="268" stroke="#334155" stroke-width="1"/>
+  <text x="425" y="293" font-size="11.5" fill="#e2e8f0">• Flash: 16 KB | SRAM: 1 KB | EEPROM: 512 B</text>
+  <text x="425" y="315" font-size="11.5" fill="#e2e8f0">• PORTA (PA0–PA7): ADC0–ADC7 / GPIO</text>
+  <text x="425" y="337" font-size="11.5" fill="#e2e8f0">• PORTB (PB0–PB7): LEDs / INT2 / SPI / ISP</text>
+  <text x="425" y="359" font-size="11.5" fill="#e2e8f0">• PORTC (PC0–PC7): I²C / LCD / JTAG</text>
+  <text x="425" y="381" font-size="11.5" fill="#e2e8f0">• PORTD (PD0–PD7): UART / INT0–1 / PWM / Buz</text>
+  <text x="425" y="405" font-size="11" fill="#fde68a">AVCC filtered via L1 (10 µH) + C4 • AREF C5</text>
+
+  <!-- Left Top: Power -->
+  <rect x="40" y="90" width="275" height="115" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+  <text x="177" y="114" text-anchor="middle" font-size="13.5" font-weight="700" fill="#92400e">Power Management</text>
+  <text x="55" y="136" font-size="11" fill="#451a03">• J1: 7–12V DC Jack → D2 (1N5819) → U2 (L7805CV)</text>
+  <text x="55" y="155" font-size="11" fill="#451a03">• J2: USB-C (R2/R3 5.1k CC) → F1 (500mA PTC)</text>
+  <text x="55" y="174" font-size="11" fill="#451a03">• SW2 (SPDT): USB_5V / REG_5V → +5V</text>
+  <text x="55" y="193" font-size="11" fill="#451a03">• D3 (PWR GRN) • TP1–TP4 (+5V/AVCC/AREF/GND)</text>
+
+  <!-- Left Mid: USB-UART -->
+  <rect x="40" y="235" width="275" height="110" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="177" y="259" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e40af">USB-to-UART Bridge (U3)</text>
+  <text x="55" y="281" font-size="11" fill="#1e3a8a">• WCH CH340C (SOIC-16, crystal-less)</text>
+  <text x="55" y="300" font-size="11" fill="#1e3a8a">• D4 (TX Amber), D5 (RX Blue)</text>
+  <text x="55" y="319" font-size="11" fill="#1e3a8a">• JP1 (UART_EN) → PD0 (RXD) / PD1 (TXD)</text>
+  <text x="55" y="336" font-size="11" fill="#1e3a8a">• C13 → JP2 (DTR_RST) → nRESET (DNP C6)</text>
+
+  <!-- Left Bottom: Reset & Buttons -->
+  <rect x="40" y="375" width="275" height="110" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+  <text x="177" y="399" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">Clock, Reset &amp; Pushbuttons</text>
+  <text x="55" y="421" font-size="11" fill="#1e293b">• Y1: 16 MHz HC-49/U + C1/C2 (22 pF)</text>
+  <text x="55" y="440" font-size="11" fill="#1e293b">• SW1 (RESET) + R1 (10k) + D1 (1N4148) + C6*</text>
+  <text x="55" y="459" font-size="11" fill="#1e293b">• SW4 (PD2/INT0), SW5 (PD3/INT1): RC debounce</text>
+  <text x="55" y="476" font-size="11" fill="#1e293b">• SW6 (PB2/INT2): internal pull-up (shared D8)</text>
+
+  <!-- Top Center: Analog & Sensors -->
+  <rect x="375" y="80" width="370" height="82" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="560" y="103" text-anchor="middle" font-size="13.5" font-weight="700" fill="#166534">Analog Inputs (AVCC Domain)</text>
+  <text x="395" y="125" font-size="11" fill="#14532d">• RV1 (10 kΩ Trimmer) → JP5 (POT_EN) → PA0 (ADC0)</text>
+  <text x="395" y="145" font-size="11" fill="#14532d">• U5 (LM35DZ, 10 mV/°C) → JP6 (TEMP_EN) → PA1 (ADC1)</text>
+
+  <!-- Right Top: Programming & Debug -->
+  <rect x="805" y="90" width="275" height="105" rx="8" fill="#fdf2f8" stroke="#db2777" stroke-width="2"/>
+  <text x="942" y="114" text-anchor="middle" font-size="13.5" font-weight="700" fill="#9d174d">Programming &amp; Debug</text>
+  <text x="820" y="136" font-size="11" fill="#831843">• J3: 6-pin ISP (PB5–PB7, nRESET, +5V, GND)</text>
+  <text x="820" y="155" font-size="11" fill="#831843">• J4: 10-pin JTAG IDC (PC2–PC5, nRESET)</text>
+  <text x="820" y="174" font-size="11" fill="#831843">⚠ JTAG (J4) shares PC2–PC5 with LCD (J9)</text>
+
+  <!-- Right Mid: LCD & I2C EEPROM -->
+  <rect x="805" y="220" width="275" height="125" rx="8" fill="#ecfeff" stroke="#0891b2" stroke-width="2"/>
+  <text x="942" y="244" text-anchor="middle" font-size="13.5" font-weight="700" fill="#155e75">Display &amp; Non-Volatile Memory</text>
+  <text x="820" y="266" font-size="11" fill="#164e63">• J9: 16×2 LCD Socket (PC2–PC7, 4-bit)</text>
+  <text x="820" y="284" font-size="11" fill="#164e63">  RW tied GND • RV2 contrast • R21 220Ω BL</text>
+  <text x="820" y="306" font-size="11" fill="#164e63">• U4: AT24C32 4 KB I²C EEPROM (0x50)</text>
+  <text x="820" y="324" font-size="11" fill="#164e63">  PC0/PC1 • R7/R8 4.7k pull-ups via JP3</text>
+
+  <!-- Right Bottom: Outputs (LEDs + Buzzer) -->
+  <rect x="805" y="370" width="275" height="115" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="942" y="394" text-anchor="middle" font-size="13.5" font-weight="700" fill="#991b1b">Indicators &amp; Audio Output</text>
+  <text x="820" y="416" font-size="11" fill="#7f1d1d">• D6–D13: 8× User LEDs (PB0–PB7)</text>
+  <text x="820" y="434" font-size="11" fill="#7f1d1d">  R9–R16 (1 kΩ), isolated via SW3 8-pos DIP</text>
+  <text x="820" y="456" font-size="11" fill="#7f1d1d">• LS1: Passive 5 V Piezo Buzzer (PD7/OC2)</text>
+  <text x="820" y="474" font-size="11" fill="#7f1d1d">  JP4 → R19 (1k) → Q1 (2N3904) low-side</text>
+
+  <!-- Bottom Expansion Headers -->
+  <rect x="135" y="515" width="850" height="72" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+  <text x="560" y="538" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">External Expansion &amp; Bus Headers (2.54 mm Pitch)</text>
+  <text x="560" y="560" text-anchor="middle" font-size="11.5" fill="#334155">J5: I²C (1×4)   |   J6: SPI (1×6)   |   J7: PWM1 / OC1B (1×3, PD4)   |   J8: PWM2 / OC1A (1×3, PD5)</text>
+  <text x="560" y="578" text-anchor="middle" font-size="11.5" fill="#334155">J10: PORTA (1×10)   |   J11: PORTB (1×10)   |   J12: PORTC (1×10)   |   J13: PORTD (1×10)   (all include +5V &amp; GND)</text>
+
+  <!-- Connectors -->
+  <line x1="315" y1="150" x2="405" y2="235" stroke="#b45309" stroke-width="2.2" marker-end="url(#arrR)"/>
+  <text x="348" y="182" font-size="10" font-weight="600" fill="#b45309">+5V</text>
+  <line x1="315" y1="290" x2="405" y2="290" stroke="#334155" stroke-width="2" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <text x="360" y="283" text-anchor="middle" font-size="9.5" fill="#334155">UART/DTR</text>
+  <line x1="315" y1="425" x2="405" y2="385" stroke="#334155" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="560" y1="162" x2="560" y2="195" stroke="#0f766e" stroke-width="2" marker-end="url(#arrB)"/>
+  <text x="567" y="183" font-size="9.5" fill="#0f766e">PA0/PA1</text>
+  <line x1="715" y1="230" x2="805" y2="155" stroke="#334155" stroke-width="2" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <text x="752" y="181" font-size="9.5" fill="#334155">ISP/JTAG</text>
+  <line x1="715" y1="285" x2="805" y2="285" stroke="#334155" stroke-width="2" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <text x="760" y="278" text-anchor="middle" font-size="9.5" fill="#334155">PC0–PC7</text>
+  <line x1="715" y1="365" x2="805" y2="420" stroke="#334155" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="755" y="408" font-size="9.5" fill="#334155">PB / PD7</text>
+  <line x1="560" y1="425" x2="560" y2="515" stroke="#334155" stroke-width="2.2" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <text x="568" y="476" font-size="10" fill="#334155">PORTA–PORTD</text>
+
+  <text x="560" y="606" text-anchor="middle" font-size="10.5" fill="#64748b">*Note: Leave C6 DNP when JP2 (DTR_RST auto-reset) is installed to prevent 1:1 capacitive divider with C13.</text>
+</svg>
