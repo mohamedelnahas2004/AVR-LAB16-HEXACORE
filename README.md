@@ -195,9 +195,16 @@ See [GitHub_Publishing/GITHUB_FOLDER_STRUCTURE.md](GitHub_Publishing/GITHUB_FOLD
 
 ## 19. License
 
-**No `LICENSE` file has been selected yet** *(intentionally omitted — do not assume a license until the project owner commits one)*.
+Copyright © 2026 Mohamed AbdElaal
 
-Recommended options for the project owner to consider:
-- **Hardware & Mechanical (`KiCad_Project/`, `Manufacturing/`, `Mechanical/`):** `CERN-OHL-P v2` (permissive open-source hardware) or `CERN-OHL-S v2` (strongly reciprocal).
-- **Firmware & Scripts (`Firmware/`, `scripts/`):** `MIT` or `Apache-2.0`.
-- **Documentation (`Documentation/`, `Engineering_Reports/`):** `CC-BY-4.0`.
+This project uses a separate license for each type of content:
+
+| Content | Folders | License |
+| :--- | :--- | :--- |
+| Hardware & Mechanical | `KiCad_Project/`, `Manufacturing/`, `Mechanical/` | [CERN-OHL-P-2.0](LICENSES/CERN-OHL-P-2.0.txt) |
+| Firmware & Scripts | `Firmware/`, `scripts/` | [MIT](LICENSES/MIT.txt) |
+| Documentation & Images | `Documentation/`, `Engineering_Reports/`, `GitHub_Publishing/`, `README.md` | [CC-BY-4.0](LICENSES/CC-BY-4.0.txt) |
+
+Third-party material (such as KiCad library symbols, footprints and 3D models, datasheets, and trademarks) remains under its original license and is not relicensed by this project.
+
+This project is provided **as is**, without warranty of any kind. The hardware has **not** been physically built or tested.
